@@ -253,16 +253,33 @@ dialog::backdrop { background: #101b26bb; }
 .boot-specs dl > div { display: grid; grid-template-columns: 5rem minmax(0,1fr); gap: .5rem; padding: .35rem 0; border-bottom: 1px solid var(--line); font-size: .88rem; }
 .boot-specs dt { font-weight: 750; }
 .boot-specs dd { margin: 0; }
-.arch-options { margin: 1rem 0 0; padding: .7rem; min-width: 0; border: 1px solid var(--line); border-radius: 9px; }
-.arch-options legend { padding-inline: .28rem; font-weight: 750; }
-.arch-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; }
-.arch-grid label, .custom-fit { display: flex; align-items: center; gap: .35rem; min-height: 44px; padding: .4rem; border: 1px solid #9aa9af; background: white; border-radius: 6px; font-size: .83rem; font-weight: 700; cursor: pointer; }
+
+.arch-options { margin: 1rem 0 0; padding: .75rem; min-width: 0; border: 1px solid var(--line); border-radius: 9px; background: #eef2f2; }
+.arch-options legend { padding-inline: .3rem; font-weight: 800; }
+.arch-standard { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: .5rem; }
+.arch-heading { margin: 0; font-weight: 800; line-height: 1.3; }
+.arch-guide { border: 0; margin: 0; padding: 0; font-size: .8rem; grid-column: 2; }
+.arch-guide summary { color: #723d21; text-decoration: underline; text-underline-offset: .15em; }
+.arch-guide[open] { grid-column: 1 / -1; }
+.arch-guide p { margin-top: .35rem; }
+.arch-grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; }
+.arch-grid label, .custom-fit { padding: .5rem .35rem; border: 1px solid #9aa9af; background: white; border-radius: 6px; font-size: .83rem; cursor: pointer; }
+.arch-grid label { display: flex; flex-direction: column; align-items: center; gap: .25rem; min-height: 55px; border-bottom: 3px solid var(--arch-accent); font-weight: 750; }
+.arch-low { --arch-accent: #9e7735; }
+.arch-medium { --arch-accent: #376f8e; }
+.arch-high { --arch-accent: #9a5039; }
 .arch-options input { margin: 0; flex: none; accent-color: #8c492a; }
-.arch-options label:has(input:checked) { border-color: #8c492a; background: #fff1e5; }
-.custom-fit { margin-top: .5rem; }
-.custom-fit small { display: block; color: var(--muted); font-weight: 400; }
-#arch-choice-note, .arch-options details { font-size: .82rem; }
-.arch-options details { padding-bottom: 0; }
+.arch-options label:has(input:checked) { border-color: #8c492a; outline: 1px solid #8c492a; background: #fff1e5; }
+.arch-divider { display: flex; align-items: center; gap: .65rem; margin: .65rem 0; color: var(--muted); font-size: .8rem; }
+.arch-divider::before, .arch-divider::after { content: ""; flex: 1; height: 1px; background: #bbc6c8; }
+.custom-fit { display: grid; grid-template-columns: auto 1.6rem minmax(0,1fr); align-items: center; gap: .55rem; padding: .65rem .5rem; }
+.custom-fit small { display: block; margin-top: .15rem; color: var(--muted); line-height: 1.4; }
+.insole-silhouette { justify-self: center; display: block; width: .9rem; height: 2rem; border-radius: 55% 58% 55% 43% / 35% 45% 55% 65%; transform: rotate(13deg); background: linear-gradient(#9b6252,#263e49); }
+#arch-choice-note { margin: .5rem 0 0; font-size: .8rem; }
+@media (max-width: 375px) {
+  .arch-standard { grid-template-columns: 1fr; }
+  .arch-guide { grid-column: 1; }
+}
 .insole-testimonials, .boot-callouts { margin-top: clamp(2rem,5vw,4rem); }
 .insole-testimonials h3, .boot-callouts h3 { font-size: clamp(1.55rem,3vw,2.45rem); }
 .boot-map { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 1rem clamp(1rem,4vw,3rem); margin-top: 1rem; }
